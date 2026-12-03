@@ -1,4 +1,9 @@
 const publishedArticles = [
+  {"url": "/publications/science/chomu-nebo-synie/", "title": "Чому небо синє, а захід сонця червоний: просте пояснення", "description": "Чому вдень небо блакитне, а ввечері стає помаранчевим? Пояснюємо розсіювання сонячного світла без складних формул.", "image": "/images/science/nebo.webp", "tags": ["nauka", "svitlo", "atmosfera"], "section": "science", "publishedAt": "2026-12-03T18:50"},
+  {"url": "/publications/science/yak-utvoriuietsia-veselka/", "title": "Як утворюється веселка і чому її видно не після кожного дощу", "description": "Звідки береться веселка, чому Сонце має бути позаду спостерігача та як з’являється друга, слабша дуга.", "image": "/images/science/veselka.webp", "tags": ["nauka", "svitlo", "atmosfera"], "section": "science", "publishedAt": "2026-12-03T18:50"},
+  {"url": "/publications/science/chomu-zminiuiutsia-pory-roku/", "title": "Чому змінюються пори року: справа не у відстані до Сонця", "description": "Що насправді спричиняє весну, літо, осінь і зиму: нахил земної осі, кут сонячного світла та тривалість дня.", "image": "/images/science/pory-roku.webp", "tags": ["nauka", "zemlia-i-kosmos"], "section": "science", "publishedAt": "2026-12-03T18:50"},
+  {"url": "/publications/science/yak-pratsiuiut-soniachni-paneli/", "title": "Як працюють сонячні панелі: звідки береться електрика і що впливає на виробіток", "description": "Простими словами про фотоелектричні елементи, інвертор, хмари, кут освітлення та роботу сонячних панелей упродовж року.", "image": "/images/science/paneli.webp", "tags": ["nauka", "enerhiia", "zemlia-i-kosmos"], "section": "science", "publishedAt": "2026-12-03T18:50"},
+
   {"url": "/publications/history/hospodarstvo-ukrainskykh-zemel-xix-stolittia/", "title": "Як змінювалося господарство українських земель у першій половині ХІХ століття", "description": "Кріпацтво, ярмарки, чумацтво й перші фабрики: як жили та працювали люди на українських землях наприкінці XVIII — у першій половині ХІХ століття.", "image": "/images/history/hospodarstvo.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "hospodarstvo"], "section": "history", "publishedAt": "2026-12-03"},
   {"url": "/publications/history/ukrainske-natsionalne-vidrodzhennia/", "title": "Як почалося українське національне відродження в Наддніпрянщині", "description": "Від «Енеїди» Котляревського до Кирило-Мефодіївського братства: як мова, література й дослідження минулого формували українську самосвідомість.", "image": "/images/history/vidrodzhennia.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "natsionalni-rukhy"], "section": "history", "publishedAt": "2026-12-03"},
   {"url": "/publications/history/zakhidnoukrainski-zemli-xix-stolittia/", "title": "Як жили селяни й розвивалося господарство західноукраїнських земель", "description": "Галичина, Буковина й Закарпаття у першій половині ХІХ століття: панщина, ремесла, торгівля та реформи Габсбургів у повсякденному житті.", "image": "/images/history/zakhid.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "hospodarstvo"], "section": "history", "publishedAt": "2026-12-03"},
@@ -83,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!current) return;
 
     const candidates = publishedArticles
-      .filter(article => article.url !== current.url && Boolean(article.section) === Boolean(current.section))
+      .filter(article => article.url !== current.url && (article.section || "daily") === (current.section || "daily"))
       .map(article => ({
         article,
         commonTags: article.tags.filter(tag => current.tags.includes(tag)).length,
