@@ -1,20 +1,64 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portals — статьи</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Корисні поради для дому, кухні та щоденного життя. Практичні публікації українською мовою.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#111217">
+  <link rel="canonical" href="https://murcho.com.ua/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="МурЧо">
+  <meta property="og:title" content="МурЧо — корисне щодня">
+  <meta property="og:description" content="Практичні поради для дому, кухні та щоденного життя.">
+  <meta property="og:url" content="https://murcho.com.ua/">
+  <title>МурЧо — корисні поради для дому та щоденного життя</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/menu.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"МурЧо",
+    "url":"https://murcho.com.ua/",
+    "inLanguage":"uk-UA",
+    "description":"Практичні поради для дому, кухні та щоденного життя."
+  }
+  </script>
 </head>
 <body>
-  <main>
-    <h1>Portals</h1>
-    <section aria-labelledby="articles-heading">
-      <h2 id="articles-heading">Статьи</h2>
-      <ul class="articles">
-        <li><a href="articles/first.html">Первая статья</a></li>
-      </ul>
+  <header class="site-header">
+    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="/" aria-label="МурЧо — головна"><span>Мур</span><span>Чо</span></a>
+  </header>
+  <div class="menu-backdrop" hidden></div>
+  <nav class="side-menu" id="side-menu" aria-label="Головна навігація" hidden>
+    <a class="menu-link active" href="/">Головна</a>
+    <a class="menu-link" href="/daily/">На кожен день</a>
+    <details class="menu-group">
+      <summary>Публікації</summary>
+      <div class="submenu">
+        <a href="/publications/">Усі публікації</a>
+        <a href="/publications/home/">Побут</a>
+        <a href="/publications/products/">Продукти</a>
+        <a href="/publications/kitchen/">Кухня</a>
+      </div>
+    </details>
+  </nav>
+  <main class="page home-page">
+    <h1>Корисні поради для дому та щоденного життя</h1>
+    <p class="lead">Практичні відповіді на щоденні запитання — простою українською.</p>
+    <section class="section-block" aria-labelledby="daily-title">
+      <div class="section-heading"><h2 id="daily-title">На кожен день</h2><a href="/daily/">Усі матеріали</a></div>
+      <div class="article-list">
+        <article class="article-card">
+          <a class="card-image placeholder-image produce" href="/daily/yak-zberigaty-ovochi/"><span aria-hidden="true">🥕</span></a>
+          <div class="card-copy"><h3><a href="/daily/yak-zberigaty-ovochi/">Як зберігати овочі, щоб вони довше залишалися свіжими</a></h3><p>Кілька простих правил для зберігання овочів: волога, пакування та продукти, яким краще лежати окремо.</p></div>
+        </article>
+      </div>
     </section>
   </main>
+  <footer class="site-footer"><p>© МурЧо</p></footer>
 </body>
 </html>
