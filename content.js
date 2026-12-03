@@ -12,18 +12,7 @@ const publishedArticles = [
   {"url": "/publications/history/hospodarstvo-ukrainskykh-zemel-xix-stolittia/", "title": "Як змінювалося господарство українських земель у першій половині ХІХ століття", "description": "Кріпацтво, ярмарки, чумацтво й перші фабрики: як жили та працювали люди на українських землях наприкінці XVIII — у першій половині ХІХ століття.", "image": "/images/history/hospodarstvo.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "hospodarstvo"], "section": "history", "publishedAt": "2026-12-03"},
   {"url": "/publications/history/ukrainske-natsionalne-vidrodzhennia/", "title": "Як почалося українське національне відродження в Наддніпрянщині", "description": "Від «Енеїди» Котляревського до Кирило-Мефодіївського братства: як мова, література й дослідження минулого формували українську самосвідомість.", "image": "/images/history/vidrodzhennia.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "natsionalni-rukhy"], "section": "history", "publishedAt": "2026-12-03"},
   {"url": "/publications/history/zakhidnoukrainski-zemli-xix-stolittia/", "title": "Як жили селяни й розвивалося господарство західноукраїнських земель", "description": "Галичина, Буковина й Закарпаття у першій половині ХІХ століття: панщина, ремесла, торгівля та реформи Габсбургів у повсякденному житті.", "image": "/images/history/zakhid.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "hospodarstvo"], "section": "history", "publishedAt": "2026-12-03"},
-  {"url": "/publications/history/polske-povstannia-i-dekabrysty-v-ukraini/", "title": "Польське повстання й декабристи: які рухи діяли на українських землях", "description": "Як польське повстання 1830–1831 років і російський опозиційний рух вплинули на Правобережжя та Наддніпрянщину — і чому їхні цілі не були однаковими.", "image": "/images/history/rukhy.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "natsionalni-rukhy"], "section": "history", "publishedAt": "2026-12-03"},
-
-  {
-    url: "/daily/yak-zberigaty-ovochi/",
-    title: "Як зберігати овочі, щоб вони довше залишалися свіжими",
-    description: "Кілька простих правил для зберігання овочів: волога, пакування та продукти, яким краще лежати окремо.",
-    image: "🥕",
-    tags: ["zberigannya-produktiv", "ovochi", "pobut"]
-  },
-  {"url":"/daily/yak-zberigaty-hlib/","title":"Як зберігати хліб, щоб він довше залишався свіжим","description":"Поради щодо зберігання хліба: як обрати пакування, де тримати буханець і коли доречне заморожування.","image":"🍞","tags":["zberigannya-produktiv","pobut"]},
-  {"url":"/daily/yak-prybraty-zapah-z-holodylnyka/","title":"Як прибрати неприємний запах із холодильника","description":"Як знайти джерело запаху в холодильнику, очистити полиці та запобігти його повторній появі.","image":"🧊","tags":["zberigannya-produktiv","pobut"]},
-  {"url":"/daily/yak-vyvesty-plyamu-vid-kavy/","title":"Як вивести свіжу пляму від кави з одягу","description":"Що зробити зі свіжою плямою від кави: промокнути тканину, промити водою та випрати за рекомендаціями на етикетці.","image":"☕","tags":["pobut"]}
+  {"url": "/publications/history/polske-povstannia-i-dekabrysty-v-ukraini/", "title": "Польське повстання й декабристи: які рухи діяли на українських землях", "description": "Як польське повстання 1830–1831 років і російський опозиційний рух вплинули на Правобережжя та Наддніпрянщину — і чому їхні цілі не були однаковими.", "image": "/images/history/rukhy.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "natsionalni-rukhy"], "section": "history", "publishedAt": "2026-12-03"}
 ];
 
 function articleCard(article) {

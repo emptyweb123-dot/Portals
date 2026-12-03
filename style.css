@@ -160,3 +160,11 @@ h3 { margin-bottom: 8px; font-size: 20px; line-height: 1.35; }
 .greeting-variant blockquote{margin:0;color:#e2e2e8;font-size:18px;line-height:1.7}
 .greeting-back{margin:25px 0}
 @media(max-width:600px){.day-hero{gap:14px;padding:15px}.day-date{flex-basis:102px;min-height:112px}.day-date strong{font-size:59px}.day-date span{font-size:15px}.day-intro h1{font-size:26px}.day-intro p:last-child{font-size:14px;line-height:1.45}.day-grid{grid-template-columns:1fr}.daily-feature{display:block}.daily-feature a{margin-top:12px}.day-timeline li{grid-template-columns:60px 1fr;gap:10px}}
+
+.day-list-heading{font-size:20px;color:var(--muted);margin:0 0 14px}
+.day-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+a.day-list-link{display:flex;margin:0;color:#f1f1f4;text-decoration:none;transition:border-color .2s,transform .2s}
+a.day-list-link:hover{border-color:var(--blue);transform:translateY(-2px)}
+a.day-list-link>span:first-child>span{display:block;margin-top:5px;color:#d1d2df;font-size:14px}
+a.day-list-link>span:last-child{color:#f5d34f;font-size:24px}
+@media(max-width:600px){.day-list{grid-template-columns:1fr}a.day-list-link{display:flex;align-items:center}}
