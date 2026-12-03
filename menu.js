@@ -1,4 +1,40 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const shell = document.querySelector("#site-shell");
+  const path = window.location.pathname;
+  const isHome = path === "/";
+  const isDaily = path.startsWith("/daily/");
+  const isPublications = path.startsWith("/publications/") || path.startsWith("/articles/");
+
+  if (shell) {
+    shell.innerHTML = `
+      <header class="site-header">
+        <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="brand" href="/" aria-label="МурЧо — головна"><span>Мур</span><span>Чо</span></a>
+      </header>
+      <div class="menu-backdrop" hidden></div>
+      <nav class="side-menu" id="side-menu" aria-label="Головна навігація" hidden>
+        <a class="menu-link ${isHome ? "active" : ""}" href="/">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Головна</span>
+        </a>
+        <a class="menu-link ${isDaily ? "active" : ""}" href="/daily/">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3M15 14h2M15 17h2"/></svg>
+          <span>На кожен день</span>
+        </a>
+        <details class="menu-group" ${isPublications ? "open" : ""}>
+          <summary>Публікації</summary>
+          <div class="submenu">
+            <a href="/publications/science/">Наука</a>
+            <a href="/publications/technology/">Технології</a>
+            <a href="/publications/history/">Історія</a>
+          </div>
+        </details>
+      </nav>
+    `;
+  }
+
   const button = document.querySelector(".menu-toggle");
   const menu = document.querySelector(".side-menu");
   const backdrop = document.querySelector(".menu-backdrop");
