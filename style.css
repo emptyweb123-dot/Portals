@@ -82,3 +82,19 @@ h3 { margin-bottom: 8px; font-size: 20px; line-height: 1.35; }
   .card-image { width: 148px; }
   .hero-image { aspect-ratio: 1.55; }
 }
+
+/* Щільність мобільного списку публікацій */
+@media (max-width: 699px) {
+  body { font-size: 16px; }
+  .site-header { height: 54px; gap: 14px; padding-inline: 16px; }
+  .brand { font-size: 25px; }
+  .menu-backdrop { top: 54px; }
+  .side-menu { top: 54px; }
+  .page { width: calc(100% - 28px); margin-top: 16px; }
+  .category-title { margin-bottom: 12px; padding: 9px 12px; font-size: 18px; }
+  .article-card { gap: 12px; padding: 15px 0; }
+  .article-card > .card-image { flex-basis: 92px; width: 92px; }
+  .article-card .card-copy h2,
+  .article-card .card-copy h3 { margin-bottom: 7px; font-size: 16px; line-height: 1.35; }
+  .article-card .card-copy p { font-size: 15px; line-height: 1.45; }
+}
