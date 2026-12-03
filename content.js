@@ -60,7 +60,13 @@ function renderCards(container, articles) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const latest = document.querySelector("#latest-publications");
-  if (latest) {\n    const newestFirst = publishedArticles\n      .map((article, index) => ({ article, index }))\n      .sort((a, b) => (b.article.publishedAt || "").localeCompare(a.article.publishedAt || "") || b.index - a.index)\n      .map(item => item.article);\n    renderCards(latest, newestFirst);\n  }
+  if (latest) {
+    const newestFirst = publishedArticles
+      .map((article, index) => ({ article, index }))
+      .sort((a, b) => (b.article.publishedAt || "").localeCompare(a.article.publishedAt || "") || b.index - a.index)
+      .map(item => item.article);
+    renderCards(latest, newestFirst);
+  }
 
   const daily = document.querySelector("#daily-publications");
   if (daily) renderCards(daily, publishedArticles.filter(article => !article.section).reverse());
