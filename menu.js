@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const path = window.location.pathname;
   const isHome = path === "/";
   const isDaily = path.startsWith("/daily/");
+  const isGreetings = path.startsWith("/vitannia/");
   const isPublications = path.startsWith("/publications/") || path.startsWith("/articles/");
 
   if (shell) {
@@ -22,6 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
         <a class="menu-link ${isDaily ? "active" : ""}" href="/daily/">
           <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3M15 14h2M15 17h2"/></svg>
           <span>На кожен день</span>
+        </a>
+        <a class="menu-link ${isGreetings ? "active" : ""}" href="/vitannia/">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9C7 9 5 7 6 5c1-2 4-1 6 4Zm0 0c5 0 7-2 6-4-1-2-4-1-6 4Z"/></svg>
+          <span>Привітання</span>
         </a>
         <details class="menu-group" ${isPublications ? "open" : ""}>
           <summary>Публікації</summary>
