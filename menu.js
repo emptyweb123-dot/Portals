@@ -34,6 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <a href="/publications/science/">Наука</a>
             <a href="/publications/technology/">Технології</a>
             <a href="/publications/history/">Історія</a>
+            <a href="/publications/suspilstvo/">Суспільство</a>
+            <a href="/publications/religion/">Релігія</a>
           </div>
         </details>
       </nav>
