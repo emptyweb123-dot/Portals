@@ -68,7 +68,7 @@ h3 { margin-bottom: 8px; font-size: 20px; line-height: 1.35; }
 .recommendation .card-image { width: 86px; border-radius: 12px; }
 .site-footer { padding: 20px 16px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 14px; }
 [hidden] { display: none !important; }
-@media (min-width: 700px) {
+@media (max-width: 520px) {\n  .article-card { grid-template-columns: minmax(0, 1fr) 108px; align-items: start; }\n  .article-card > .card-image { grid-column: 2; grid-row: 1; width: 108px; }\n  .article-card > .card-copy { grid-column: 1; grid-row: 1; min-width: 0; }\n  .article-card .card-copy h2, .article-card .card-copy h3 { overflow-wrap: anywhere; }\n  .page { width: calc(100% - 32px); }\n}\n@media (min-width: 700px) {
   .site-header { padding-inline: max(24px, calc((100% - 1080px)/2)); }
   .page { width: min(100% - 48px, 820px); margin-top: 36px; }
   .article-card { grid-template-columns: minmax(0,1fr) 148px; gap: 22px; }
