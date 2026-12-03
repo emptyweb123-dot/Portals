@@ -11,12 +11,6 @@ const publishedArticles = [
   {"url":"/daily/yak-vyvesty-plyamu-vid-kavy/","title":"Як вивести свіжу пляму від кави з одягу","description":"Що зробити зі свіжою плямою від кави: промокнути тканину, промити водою та випрати за рекомендаціями на етикетці.","image":"☕","tags":["pobut"]}
 ];
 
-const articleTags = {
-  "zberigannya-produktiv": "Зберігання продуктів",
-  "ovochi": "Овочі",
-  "pobut": "Побут"
-};
-
 function articleCard(article) {
   const card = document.createElement("article");
   card.className = "article-card";
@@ -51,10 +45,10 @@ function renderCards(container, articles) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const latest = document.querySelector("#latest-publications");
-  if (latest) renderCards(latest, publishedArticles);
+  if (latest) renderCards(latest, [...publishedArticles].reverse());
 
   const daily = document.querySelector("#daily-publications");
-  if (daily) renderCards(daily, publishedArticles);
+  if (daily) renderCards(daily, [...publishedArticles].reverse());
 
   const tagPage = document.querySelector("[data-tag]");
   if (tagPage) {
