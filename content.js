@@ -5,7 +5,10 @@ const publishedArticles = [
     description: "Кілька простих правил для зберігання овочів: волога, пакування та продукти, яким краще лежати окремо.",
     image: "🥕",
     tags: ["zberigannya-produktiv", "ovochi", "pobut"]
-  }
+  },
+  {"url":"/daily/yak-zberigaty-hlib/","title":"Як зберігати хліб, щоб він довше залишався свіжим","description":"Поради щодо зберігання хліба: як обрати пакування, де тримати буханець і коли доречне заморожування.","image":"🍞","tags":["zberigannya-produktiv","pobut"]},
+  {"url":"/daily/yak-prybraty-zapah-z-holodylnyka/","title":"Як прибрати неприємний запах із холодильника","description":"Як знайти джерело запаху в холодильнику, очистити полиці та запобігти його повторній появі.","image":"🧊","tags":["zberigannya-produktiv","pobut"]},
+  {"url":"/daily/yak-vyvesty-plyamu-vid-kavy/","title":"Як вивести свіжу пляму від кави з одягу","description":"Що зробити зі свіжою плямою від кави: промокнути тканину, промити водою та випрати за рекомендаціями на етикетці.","image":"☕","tags":["pobut"]}
 ];
 
 const articleTags = {
@@ -49,6 +52,9 @@ function renderCards(container, articles) {
 document.addEventListener("DOMContentLoaded", () => {
   const latest = document.querySelector("#latest-publications");
   if (latest) renderCards(latest, publishedArticles);
+
+  const daily = document.querySelector("#daily-publications");
+  if (daily) renderCards(daily, publishedArticles);
 
   const tagPage = document.querySelector("[data-tag]");
   if (tagPage) {
