@@ -98,3 +98,11 @@ h3 { margin-bottom: 8px; font-size: 20px; line-height: 1.35; }
   .article-card .card-copy h3 { margin-bottom: 7px; font-size: 16px; line-height: 1.35; }
   .article-card .card-copy p { font-size: 15px; line-height: 1.45; }
 }
+
+/* Бокове меню */
+.side-menu { padding: 14px 12px; }
+.menu-link { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 16px; }
+.menu-link.active { border-bottom-color: transparent; }
+.menu-icon { width: 22px; height: 22px; flex: 0 0 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu-group summary { min-height: 58px; align-items: center; padding: 14px 16px; color: var(--muted); font-size: 15px; letter-spacing: .04em; }
+.submenu { padding-left: 20px; }
