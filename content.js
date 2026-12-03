@@ -1,4 +1,9 @@
 const publishedArticles = [
+  {"url": "/publications/history/hospodarstvo-ukrainskykh-zemel-xix-stolittia/", "title": "Як змінювалося господарство українських земель у першій половині ХІХ століття", "description": "Кріпацтво, ярмарки, чумацтво й перші фабрики: як жили та працювали люди на українських землях наприкінці XVIII — у першій половині ХІХ століття.", "image": "/images/history/hospodarstvo.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "hospodarstvo"], "section": "history"},
+  {"url": "/publications/history/ukrainske-natsionalne-vidrodzhennia/", "title": "Як почалося українське національне відродження в Наддніпрянщині", "description": "Від «Енеїди» Котляревського до Кирило-Мефодіївського братства: як мова, література й дослідження минулого формували українську самосвідомість.", "image": "/images/history/vidrodzhennia.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "natsionalni-rukhy"], "section": "history"},
+  {"url": "/publications/history/zakhidnoukrainski-zemli-xix-stolittia/", "title": "Як жили селяни й розвивалося господарство західноукраїнських земель", "description": "Галичина, Буковина й Закарпаття у першій половині ХІХ століття: панщина, ремесла, торгівля та реформи Габсбургів у повсякденному житті.", "image": "/images/history/zakhid.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "hospodarstvo"], "section": "history"},
+  {"url": "/publications/history/polske-povstannia-i-dekabrysty-v-ukraini/", "title": "Польське повстання й декабристи: які рухи діяли на українських землях", "description": "Як польське повстання 1830–1831 років і російський опозиційний рух вплинули на Правобережжя та Наддніпрянщину — і чому їхні цілі не були однаковими.", "image": "/images/history/rukhy.webp", "tags": ["istoriia-ukrainy", "xix-stolittia", "natsionalni-rukhy"], "section": "history"},
+
   {
     url: "/daily/yak-zberigaty-ovochi/",
     title: "Як зберігати овочі, щоб вони довше залишалися свіжими",
@@ -19,10 +24,20 @@ function articleCard(article) {
   image.className = "card-image placeholder-image produce";
   image.href = article.url;
   image.setAttribute("aria-label", `Відкрити публікацію: ${article.title}`);
-  const imageContent = document.createElement("span");
-  imageContent.setAttribute("aria-hidden", "true");
-  imageContent.textContent = article.image;
-  image.append(imageContent);
+  if (article.image.startsWith("/")) {
+    const picture = document.createElement("img");
+    picture.src = article.image;
+    picture.alt = "";
+    picture.loading = "lazy";
+    picture.width = 1672;
+    picture.height = 941;
+    image.append(picture);
+  } else {
+    const imageContent = document.createElement("span");
+    imageContent.setAttribute("aria-hidden", "true");
+    imageContent.textContent = article.image;
+    image.append(imageContent);
+  }
 
   const copy = document.createElement("div");
   copy.className = "card-copy";
@@ -48,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (latest) renderCards(latest, [...publishedArticles].reverse());
 
   const daily = document.querySelector("#daily-publications");
-  if (daily) renderCards(daily, [...publishedArticles].reverse());
+  if (daily) renderCards(daily, publishedArticles.filter(article => !article.section).reverse());
 
   const tagPage = document.querySelector("[data-tag]");
   if (tagPage) {
@@ -62,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!current) return;
 
     const candidates = publishedArticles
-      .filter(article => article.url !== current.url)
+      .filter(article => article.url !== current.url && Boolean(article.section) === Boolean(current.section))
       .map(article => ({
         article,
         commonTags: article.tags.filter(tag => current.tags.includes(tag)).length,
