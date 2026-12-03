@@ -1,20 +1,64 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Первая статья — Portals</title>
+  <meta name="description" content="Шаблон практичної публікації українською мовою. Додайте точний опис матеріалу для читачів і пошукових систем.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#111217">
+  <link rel="canonical" href="https://murcho.com.ua/articles/first.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="МурЧо">
+  <meta property="og:title" content="Шаблон публікації — МурЧо">
+  <meta property="og:description" content="Практичні поради та корисна інформація українською мовою.">
+  <meta property="og:url" content="https://murcho.com.ua/articles/first.html">
+  <title>Шаблон публікації — МурЧо</title>
   <link rel="stylesheet" href="../style.css">
+  <script src="../menu.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Article",
+    "headline":"Шаблон публікації",
+    "description":"Практичні поради та корисна інформація українською мовою.",
+    "inLanguage":"uk-UA",
+    "mainEntityOfPage":"https://murcho.com.ua/articles/first.html",
+    "publisher":{"@type":"Organization","name":"МурЧо","url":"https://murcho.com.ua/"}
+  }
+  </script>
 </head>
 <body>
-  <main>
-    <nav aria-label="Навигация"><a href="../">← Все статьи</a></nav>
+  <header class="site-header">
+    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="/" aria-label="МурЧо — головна"><span>Мур</span><span>Чо</span></a>
+  </header>
+  <div class="menu-backdrop" hidden></div>
+  <nav class="side-menu" id="side-menu" aria-label="Головна навігація" hidden>
+    <a class="menu-link" href="/">Головна</a><a class="menu-link" href="/daily/">На кожен день</a>
+    <details class="menu-group" open><summary>Публікації</summary><div class="submenu"><a href="/publications/">Усі публікації</a><a href="/publications/home/">Побут</a><a href="/publications/products/">Продукти</a><a href="/publications/kitchen/">Кухня</a></div></details>
+  </nav>
+  <main class="page article-page">
+    <nav class="breadcrumbs" aria-label="Хлібні крихти"><a href="/">Головна</a><span aria-hidden="true">›</span><a href="/publications/">Публікації</a><span aria-hidden="true">›</span><span aria-current="page">Назва публікації</span></nav>
     <article>
-      <h1>Первая статья</h1>
-      <p>Замените этот абзац вступлением к своей статье.</p>
-      <h2>Раздел статьи</h2>
-      <p>Здесь можно добавить текст, ссылки и иллюстрации.</p>
+      <header>
+        <h1>Назва публікації</h1>
+        <p class="description">Короткий і точний опис матеріалу. Він пояснює зміст статті читачам і може використовуватися пошуковими системами як опис сторінки.</p>
+      </header>
+      <figure class="hero-image" role="img" aria-label="Ілюстрація до публікації"><span aria-hidden="true">✦</span></figure>
+      <div class="article-body">
+        <h2>Перший підзаголовок</h2>
+        <p>Почніть статтю з прямої відповіді на запитання читача. Далі поясніть тему зрозумілою українською мовою, використовуйте короткі абзаци та конкретні поради.</p>
+        <h2>Практичні рекомендації</h2>
+        <p>Додайте перевірені кроки, доречні приклади та важливі подробиці. Кожен підзаголовок має розкривати окрему частину теми.</p>
+      </div>
+      <nav class="tags" aria-label="Теги публікації"><a href="/publications/home/">Побут</a><a href="/publications/products/">Продукти</a><a href="/publications/kitchen/">Кухня</a></nav>
     </article>
+    <section class="recommendations" aria-labelledby="recommendations-title">
+      <h2 id="recommendations-title">Рекомендовані публікації</h2>
+      <article class="recommendation"><div><h3><a href="/daily/yak-zberigaty-ovochi/">Як зберігати овочі, щоб вони довше залишалися свіжими</a></h3><p>Прості правила зберігання овочів, які допоможуть довше зберегти їхню свіжість.</p></div><a class="card-image placeholder-image produce" href="/daily/yak-zberigaty-ovochi/" aria-label="Читати про зберігання овочів"><span aria-hidden="true">🥕</span></a></article>
+    </section>
   </main>
+  <footer class="site-footer"><p>© МурЧо</p></footer>
 </body>
 </html>
