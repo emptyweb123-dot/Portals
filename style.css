@@ -176,3 +176,6 @@ a.day-list-link>span:last-child{color:#f5d34f;font-size:24px}
 .today-summary{margin:6px 0 0;color:#d1d2df;font-size:14px;line-height:1.4}
 .today-card>a{flex:0 0 auto;padding:8px 12px;border:1px solid #ffffff40;border-radius:9px;font-size:14px;white-space:nowrap}
 @media(max-width:600px){.today-card{display:block;padding:16px}.today-card>a{display:inline-block;margin-top:13px}}
+
+.day-timeline h3 a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.day-timeline h3 a:hover{color:#b7d4ff}
