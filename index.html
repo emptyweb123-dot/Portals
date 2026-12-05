@@ -55,7 +55,7 @@
       const day = Number(parts.find(part => part.type === "day").value);
       const month = Number(parts.find(part => part.type === "month").value);
       const [dateName, monthName, monthSlug, daySlug] = months[month - 1];
-      const dayExists = month === 12 || day === 1;
+      const dayExists = month === 12 || month === 1 || day === 1;
       const date = document.getElementById("today-date");
       const summary = document.getElementById("today-summary");
       const link = document.getElementById("today-link");
