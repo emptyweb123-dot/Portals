@@ -14,7 +14,7 @@
   <meta property="og:description" content="Статті про науку, технології, історію та календар важливих дат.">
   <meta property="og:url" content="https://murcho.com.ua/">
   <title>МурЧо — статті, історія та календар важливих дат</title>
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=10">
   <script src="/menu.js?v=4" defer></script><script src="/content.js?v=20" defer></script>
   <script type="application/ld+json">
   {
@@ -29,7 +29,46 @@
 </head>
 <body>
   <div id="site-shell"></div>
-  <main class="page home-page"><section id="latest-publications" class="article-list" aria-label="Нові публікації"></section></main>
+  <main class="page home-page"><section class="today-card" aria-labelledby="today-heading"><div><p class="today-eyebrow" id="today-heading">Сьогодні в календарі</p><p class="today-date"><time id="today-date">Календар подій</time></p><p class="today-summary" id="today-summary">Свята, іменини та важливі дати</p></div><a id="today-link" href="/daily/">Відкрити календар <span aria-hidden="true">→</span></a></section><section id="latest-publications" class="article-list" aria-label="Нові публікації"></section></main>
   <footer class="site-footer"><p>© МурЧо</p></footer>
+
+  <script>
+  (() => {
+    const months = [
+      ["січня", "січень", "sichen", "sichnia"],
+      ["лютого", "лютий", "liutyi", "liutoho"],
+      ["березня", "березень", "berezen", "bereznia"],
+      ["квітня", "квітень", "kviten", "kvitnia"],
+      ["травня", "травень", "traven", "travnia"],
+      ["червня", "червень", "cherven", "chervnia"],
+      ["липня", "липень", "lypen", "lypnia"],
+      ["серпня", "серпень", "serpen", "serpnia"],
+      ["вересня", "вересень", "veresen", "veresnia"],
+      ["жовтня", "жовтень", "zhovten", "zhovtnia"],
+      ["листопада", "листопад", "lystopad", "lystopada"],
+      ["грудня", "грудень", "hruden", "hrudnia"]
+    ];
+    function updateToday() {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Kyiv", day: "numeric", month: "numeric"
+      }).formatToParts(new Date());
+      const day = Number(parts.find(part => part.type === "day").value);
+      const month = Number(parts.find(part => part.type === "month").value);
+      const [dateName, monthName, monthSlug, daySlug] = months[month - 1];
+      const dayExists = month === 12 || day === 1;
+      const date = document.getElementById("today-date");
+      const summary = document.getElementById("today-summary");
+      const link = document.getElementById("today-link");
+      date.textContent = `${day} ${dateName}`;
+      const year = new Intl.DateTimeFormat("en", { timeZone: "Europe/Kyiv", year: "numeric" }).format(new Date());
+      date.dateTime = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      summary.textContent = dayExists ? "Свята, іменини та події цього дня" : `Перегляньте календар за ${monthName}`;
+      link.href = dayExists ? `/daily/${day}-${daySlug}/` : `/daily/${monthSlug}/`;
+      link.firstChild.textContent = dayExists ? "Відкрити день " : "Відкрити місяць ";
+    }
+    updateToday();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) updateToday(); });
+  })();
+  </script>
 </body>
 </html>

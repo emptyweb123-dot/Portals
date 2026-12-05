@@ -168,3 +168,11 @@ a.day-list-link:hover{border-color:var(--blue);transform:translateY(-2px)}
 a.day-list-link>span:first-child>span{display:block;margin-top:5px;color:#d1d2df;font-size:14px}
 a.day-list-link>span:last-child{color:#f5d34f;font-size:24px}
 @media(max-width:600px){.day-list{grid-template-columns:1fr}a.day-list-link{display:flex;align-items:center}}
+
+/* Картка поточного дня на головній */
+.today-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 26px;padding:18px;border:1px solid #414761;border-radius:16px;background:linear-gradient(130deg,#242d45,#1d1b2b)}
+.today-eyebrow{margin:0 0 5px;color:var(--yellow);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.today-date{margin:0;font-size:25px;font-weight:750;line-height:1.2}
+.today-summary{margin:6px 0 0;color:#d1d2df;font-size:14px;line-height:1.4}
+.today-card>a{flex:0 0 auto;padding:8px 12px;border:1px solid #ffffff40;border-radius:9px;font-size:14px;white-space:nowrap}
+@media(max-width:600px){.today-card{display:block;padding:16px}.today-card>a{display:inline-block;margin-top:13px}}
