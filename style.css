@@ -183,3 +183,15 @@ a.day-list-link>span:last-child{color:#f5d34f;font-size:24px}
 
 .day-timeline h3 a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .day-timeline h3 a:hover{color:#b7d4ff}
+
+/* Картка калькуляторів під датою на головній */
+.home-calculators{position:relative;display:flex;align-items:center;gap:18px;min-height:136px;margin:0 0 28px;padding:22px;border:1px solid #566593;border-radius:19px;overflow:hidden;background:radial-gradient(circle at 87% 5%,#6c4b9e60,transparent 35%),radial-gradient(circle at 6% 100%,#2b6ca750,transparent 38%),linear-gradient(125deg,#202a43,#28213c 70%,#29243d);box-shadow:0 12px 32px #0002;transition:transform .2s,border-color .2s}
+.home-calculators:hover{transform:translateY(-2px);border-color:#9bbdff;color:var(--text)}
+.home-calculators-icon{display:grid;flex:0 0 72px;width:72px;height:72px;place-items:center;border:1px solid #ffffff33;border-radius:17px;background:#101b32aa;color:#a9caff;box-shadow:inset 0 0 24px #6a91dd22}
+.home-calculators-icon svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.home-calculators-copy{display:grid;gap:3px;min-width:0}
+.home-calculators-kicker{color:#f5d34f;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.home-calculators-copy strong{font-size:clamp(24px,5vw,30px);line-height:1.2}
+.home-calculators-description{color:#d3d7e4;font-size:15px;line-height:1.45}
+.home-calculators-arrow{align-self:center;margin-left:auto;color:#f5d34f;font-size:30px}
+@media(max-width:520px){.home-calculators{gap:14px;min-height:124px;padding:16px}.home-calculators-icon{flex-basis:56px;width:56px;height:56px;border-radius:13px}.home-calculators-icon svg{width:38px;height:38px}.home-calculators-arrow{font-size:24px}}
