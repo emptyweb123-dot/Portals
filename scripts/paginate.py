@@ -63,8 +63,6 @@ class Article:
         if not title or not tag_nav:
             raise ValueError(f"Missing title or tags in {path}")
         image = meta(source, "property", "og:image")
-        if not image:
-            raise ValueError(f"Missing article image in {path}")
         return cls(
             url=article_url(source),
             category=path.parent.parent.name,
@@ -72,7 +70,7 @@ class Article:
             published=meta(source, "property", "article:published_time"),
             title=html.unescape(re.sub(r"<[^>]+>", "", title.group(1))),
             description=meta(source, "name", "description"),
-            image=image.replace(SITE, ""),
+            image=image.replace(SITE, "") if image else "",
             image_width=meta(source, "property", "og:image:width") or "1200",
             image_height=meta(source, "property", "og:image:height") or "675",
         )
@@ -88,10 +86,14 @@ def card_url(card: str) -> str:
 def new_card(article: Article) -> str:
     title = html.escape(article.title, quote=True)
     description = html.escape(article.description, quote=True)
-    return (
-        f'<article class="article-card"><a class="card-image" href="{article.url}" '
+    image = (
+        f'<a class="card-image" href="{article.url}" '
         f'aria-label="Відкрити публікацію: {title}"><img src="{article.image}" '
         f'alt="" loading="lazy" width="{article.image_width}" height="{article.image_height}"></a>'
+        if article.image else ""
+    )
+    return (
+        f'<article class="article-card">{image}'
         f'<div class="card-copy"><h2><a href="{article.url}">{title}</a></h2>'
         f'<p>{description}</p></div></article>'
     )
@@ -179,7 +181,7 @@ def build_listing(root_file: Path, articles: list[Article]) -> int:
     base = "/" + str(root_file.parent.relative_to(ROOT)) + "/"
     old_cards, order = existing_cards(root_file)
     articles.sort(key=lambda item: (item.published, -order.get(item.url, -1), item.url), reverse=True)
-    cards = [old_cards.get(item.url) or new_card(item) for item in articles]
+    cards = [new_card(item) for item in articles]
     total = max(1, (len(cards) + PAGE_SIZE - 1) // PAGE_SIZE)
     changed = 0
     for number in range(1, total + 1):
