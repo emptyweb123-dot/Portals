@@ -8,11 +8,11 @@ ROOT=Path(__file__).resolve().parents[1]
 SITE='https://murcho.com.ua'
 def E(s):return escape(str(s),quote=True)
 
-def page(path,title,description,content,kind='WebPage',scripts=''):
+def page(path,title,description,content,kind='WebPage',scripts='',robots='index,follow'):
     url=SITE+'/'+path.strip('/')+'/'
     schema={'@context':'https://schema.org','@type':kind,'name':title,'description':description,'url':url,'inLanguage':'uk-UA'}
     if kind=='WebApplication':schema.update({'applicationCategory':'EntertainmentApplication','operatingSystem':'Any'})
-    head=f'''<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111217"><meta name="description" content="{E(description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="МурЧо"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{url}"><title>{E(title)} — МурЧо</title><link rel="stylesheet" href="/style.css?v=14"><link rel="stylesheet" href="/rozvahy/nickname.css?v=1"><script src="/menu.js?v=6" defer></script>{scripts}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body><div id="site-shell"></div><main class="page entertainment-page">{content}</main><footer class="site-footer"><p>© МурЧо</p></footer></body></html>'''
+    head=f'''<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111217"><meta name="description" content="{E(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="МурЧо"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{url}"><title>{E(title)} — МурЧо</title><link rel="stylesheet" href="/style.css?v=14"><link rel="stylesheet" href="/rozvahy/nickname.css?v=1"><script src="/menu.js?v=6" defer></script>{scripts}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body><div id="site-shell"></div><main class="page entertainment-page">{content}</main><footer class="site-footer"><p>© МурЧо</p></footer></body></html>'''
     p=ROOT/path.strip('/')/'index.html';assert not p.exists(),p
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(head)
 
@@ -27,7 +27,7 @@ def choice(game,title,subtitle,icon):
 def main():
     content='<nav class="breadcrumbs" aria-label="Хлібні крихти"><a href="/">Головна</a><span aria-hidden="true">›</span><span aria-current="page">Розваги</span></nav><h1>Розваги</h1><p class="entertainment-intro">Легкі інструменти для гри й творчості. Почніть із генератора нікнеймів.</p>'
     content+='<div class="nickname-choices"><a class="nickname-choice minecraft" href="/rozvahy/henerator-nikiv/"><span class="nickname-choice-icon" aria-hidden="true">✦</span><strong>Генератор нікнеймів</strong><small>Ідеї для Minecraft і Roblox: створіть добірку та виберіть ім’я, яке подобається.</small></a></div>'
-    page('rozvahy','Розваги онлайн українською','Розваги на МурЧо: генератор нікнеймів для Minecraft і Roblox. Обирайте стиль і створюйте нові варіанти імен для гри.',content)
+    page('rozvahy','Розваги онлайн українською','Розваги на МурЧо: генератор нікнеймів для Minecraft і Roblox. Обирайте стиль і створюйте нові варіанти імен для гри.',content,robots='noindex,follow')
 
     content=breadcrumbs('Генератор нікнеймів')+'<h1>Генератор нікнеймів</h1><p class="entertainment-intro">Шукаєте ім’я для гри? Виберіть Minecraft або Roblox, стиль нікнейма та створіть добірку варіантів латиницею.</p>'
     content+='<div class="nickname-choices">'+choice('minecraft','Ніки для Minecraft','Короткі імена латиницею для ігрового профілю.','▣')+choice('roblox','Ніки для Roblox','Ідеї імен без пробілів і складних символів.','◆')+'</div>'
@@ -47,7 +47,7 @@ def main():
         page(f'rozvahy/henerator-nikiv/{game}',title,description,content,'WebApplication','<script src="/rozvahy/nickname.js?v=1" defer></script>')
 
     sitemap=ROOT/'sitemap.xml';xml=sitemap.read_text()
-    for path in ['rozvahy','rozvahy/henerator-nikiv','rozvahy/henerator-nikiv/minecraft','rozvahy/henerator-nikiv/roblox']:
+    for path in ['rozvahy/henerator-nikiv','rozvahy/henerator-nikiv/minecraft','rozvahy/henerator-nikiv/roblox']:
         url=f'{SITE}/{path}/';assert '<loc>'+url+'</loc>' not in xml
         xml=xml.replace('</urlset>',f'<url><loc>{url}</loc><lastmod>2026-12-10</lastmod></url>\n</urlset>')
     sitemap.write_text(xml)
