@@ -1,7 +1,7 @@
 from math_figures import diagram
 from html import escape
 
-def build_math(base,root,names,desc,texts,page,link,physics=False):
+def build_math(base,root,names,desc,texts,page,link,physics=False,economics=False):
     section=root+'matematyka/'
     names[section]='Математика'
     desc[section]='Шкільна математика з наочними схемами, графіками та задачами для самоперевірки.'
@@ -10,7 +10,13 @@ def build_math(base,root,names,desc,texts,page,link,physics=False):
         section=root+'fizyka/'
         names[section]='Фізика'
         desc[section]='Шкільна фізика в побуті, спорті й природі. Графіки, приклади обчислень і задачі з розв’язаннями.'
-    rows=(base/'scripts'/('physics.txt' if physics else 'maths.txt')).read_text().splitlines()
+    if economics:
+        from economic_charts import chart
+        section=root+'ekonomika/'
+        names[section]='Економіка'
+        desc[section]='Як працюють гроші, виробництво й споживчий вибір. Шкільна економіка з прикладами, схемами й задачами.'
+    maths=not (physics or economics)
+    rows=(base/'scripts'/('economics.txt' if economics else 'physics.txt' if physics else 'maths.txt')).read_text().splitlines()
     assert len(rows)%10==0
     lessons=[]
     for start in range(0,len(rows),10):
@@ -28,6 +34,14 @@ def build_math(base,root,names,desc,texts,page,link,physics=False):
         question,answer=exercise.split('|')
         assert i not in refs and len(set(refs))==3
         links=''.join(link(lessons[n-1]) for n in refs)
+        if economics:
+            for target,word in [(18,'альтернативна вартість'),(9,'продуктивності праці'),(7,'поділ праці'),(6,'інфраструктури'),(14,'кривій байдужості'),(5,'виробничий капітал'),(11,'потребу'),(16,'обмеженість'),(13,'рівнів задоволення'),(12,'послуги'),(15,'бюджет'),(10,'розподіл доходів')]:
+                if target in refs and word in (p+' '+q+' '+r):
+                    anchor=f'<a href="{lessons[target-1]}">{word}</a>'
+                    if word in p: p=p.replace(word,anchor,1)
+                    elif word in q: q=q.replace(word,anchor,1)
+                    else: r=r.replace(word,anchor,1)
+                    break
         if physics:
             for target,term in [(28,'інерцією'),(29,'рівнодійна'),(30,'закону Гука'),(38,'потенціальної енергії'),(10,'Сила Архімеда'),(11,'густині'),(9,'Тиск у воді'),(2,'прискорення')]:
                 if target in refs and term in p:
@@ -41,19 +55,19 @@ def build_math(base,root,names,desc,texts,page,link,physics=False):
             if i==15:
                 answer=answer.replace('За законом Ома',f'<a href="{lessons[13]}">За законом Ома</a>')
         related={27:(21,'відношенні'),30:(28,'діаметра'),37:(35,'множенні')}
-        if not physics and i in related:
+        if maths and i in related:
             target,term=related[i]
             def annotate(value):
                 return value.replace(term,f'<a href="{lessons[target-1]}">{term}</a>',1)
             if term in p: p=annotate(p)
             elif term in r: r=annotate(r)
             else: question=annotate(question)
-        if not physics and i==8:
+        if maths and i==8:
             q=q.replace('теоремою Піфагора',f'<a href="{lessons[0]}">теоремою Піфагора</a>')
-        if not physics and i==15:
+        if maths and i==15:
             r=r.replace('дискримінант',f'<a href="{lessons[13]}">дискримінант</a>')
-        if not physics and i in (6,13):
-            slug='pitsa' if not physics and i==6 else 'vidsotky'
+        if maths and i in (6,13):
+            slug='pitsa' if maths and i==6 else 'vidsotky'
             r+=f' <a href="/kalkuliatory/{slug}/">Перевірити в калькуляторі</a>'
         body=f'''<article style="overflow-wrap:anywhere"><h1>{names[url]}</h1><p class="description">{desc[url]}</p>
 <div class="article-body"><p>{lead}</p><h2>{h1}</h2><p>{p}</p>
@@ -63,7 +77,7 @@ def build_math(base,root,names,desc,texts,page,link,physics=False):
 <details style="background:#1b2130;border-radius:12px;padding:14px"><summary style="color:var(--blue);cursor:pointer">Показати розв’язання</summary><p>{answer}</p></details></div></article>
 <nav class="tags">{link(section)}</nav><section class="recommendations"><h2>Рекомендовані публікації</h2><div class="greeting-links">{links}</div></section>'''
         page(url,[root,section],body)
-        (base/url.strip('/')/'shema.svg').write_text(graph(i,lines[4]) if physics else diagram(i,lines[4]))
+        (base/url.strip('/')/'shema.svg').write_text(chart(i,lines[4]) if economics else graph(i,lines[4]) if physics else diagram(i,lines[4]))
         loc='https://murcho.com.ua'+url
         if '<loc>'+loc+'</loc>' not in xml:
             xml=xml.replace('</urlset>',f'<url><loc>{loc}</loc><lastmod>2026-12-12</lastmod></url>\n</urlset>')

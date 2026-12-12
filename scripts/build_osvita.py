@@ -10,7 +10,7 @@ site='https://murcho.com.ua'
 root='/osvita/'
 sub=root+'istoriia-ukrainy/'
 names={root:'Освіта',sub:'Історія України'}
-desc={root:'Історія України, математика й фізика з прикладами й ілюстраціями.',sub:'Історія України через археологічні знахідки, історичні документи й повсякденне життя людей.'}
+desc={root:'Історія України, математика, фізика й економіка з прикладами й ілюстраціями.',sub:'Історія України через археологічні знахідки, історичні документи й повсякденне життя людей.'}
 texts={}
 menu=base/'menu.js'
 version=sha256(menu.read_bytes()).hexdigest()[:12]
@@ -63,7 +63,8 @@ physics,topics=build_math(base,root,names,desc,texts,page,link,physics=True)
 # School sequence, followed by the other lessons.
 course=[*range(21,29),11,29,30,31,33,32,8,34,9,35,36,10,37,6,38,39,40,41]
 topics=[topics[j-1] for j in course]+[v for j,v in enumerate(topics,1) if j not in course]
-for u,items in [(root,[sub,math,physics]),(physics,topics),(sub,history),(math,lessons)]:
+economics,units=build_math(base,root,names,desc,texts,page,link,economics=True)
+for u,items in [(root,[sub,math,physics,economics]),(economics,units),(physics,topics),(sub,history),(math,lessons)]:
  pages=[u]+[f'{u}page/{n}/' for n in range(2,(len(items)+19)//20+1)]
  if u==math:
   items=items[20:]+items[:20]
