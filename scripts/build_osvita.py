@@ -10,7 +10,7 @@ site='https://murcho.com.ua'
 root='/osvita/'
 sub=root+'istoriia-ukrainy/'
 names={root:'Освіта',sub:'Історія України'}
-desc={root:'Пізнавальні матеріали з історії України для самостійного читання.',sub:'Історія України через археологічні знахідки, історичні документи й повсякденне життя людей.'}
+desc={root:'Історія України та шкільна математика з прикладами й ілюстраціями.',sub:'Історія України через археологічні знахідки, історичні документи й повсякденне життя людей.'}
 texts={}
 menu=base/'menu.js'
 version=sha256(menu.read_bytes()).hexdigest()[:12]
@@ -54,6 +54,9 @@ for u,(meta,sources,lines) in texts.items():
  if site+u+'<' not in xml:
   xml=xml.replace('</urlset>',f'<url><loc>{site+u}</loc><lastmod>2026-12-12</lastmod></url>\n</urlset>')
 sitemap.write_text(xml)
-for u,items in [(root,[sub]),(sub,texts)]:
+history=list(texts)
+from math_lessons import build_math
+math,lessons=build_math(base,root,names,desc,texts,page,link)
+for u,items in [(root,[sub,math]),(sub,history),(math,lessons)]:
  cards=''.join(f'<article class="article-card"><div class="card-copy"><h2>{link(v)}</h2><p>{desc[v]}</p></div></article>' for v in items)
  page(u,[] if u==root else [root],f'<h1 class="section-title">{names[u]}</h1><section class="article-list">{cards}</section>')
