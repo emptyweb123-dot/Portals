@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <details class="menu-group" ${isEntertainment ? "open" : ""}>
           <summary>Розваги</summary>
           <div class="submenu">
+            <a href="/rozvahy/">Усі розваги</a>
             <a href="/rozvahy/vypadkovi-chysla/">Генератор випадкових чисел</a>
             <a href="/rozvahy/tak-chy-ni/">Так чи ні?</a>
             <a href="/rozvahy/khto-pershyi/">Хто перший?</a>
