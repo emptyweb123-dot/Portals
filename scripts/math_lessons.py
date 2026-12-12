@@ -35,6 +35,14 @@ def build_math(base,root,names,desc,texts,page,link,physics=False):
                     break
             if i==15:
                 answer=answer.replace('За законом Ома',f'<a href="{lessons[13]}">За законом Ома</a>')
+        related={27:(21,'відношенні'),30:(28,'діаметра'),37:(35,'множенні')}
+        if not physics and i in related:
+            target,term=related[i]
+            def annotate(value):
+                return value.replace(term,f'<a href="{lessons[target-1]}">{term}</a>',1)
+            if term in p: p=annotate(p)
+            elif term in r: r=annotate(r)
+            else: question=annotate(question)
         if not physics and i==8:
             q=q.replace('теоремою Піфагора',f'<a href="{lessons[0]}">теоремою Піфагора</a>')
         if not physics and i==15:

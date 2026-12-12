@@ -59,5 +59,15 @@ from math_lessons import build_math
 math,lessons=build_math(base,root,names,desc,texts,page,link)
 physics,topics=build_math(base,root,names,desc,texts,page,link,physics=True)
 for u,items in [(root,[sub,math,physics]),(physics,topics),(sub,history),(math,lessons)]:
- cards=''.join(f'<article class="article-card"><div class="card-copy"><h2>{link(v)}</h2><p>{desc[v]}</p></div></article>' for v in items)
- page(u,[] if u==root else [root],f'<h1 class="section-title">{names[u]}</h1><section class="article-list">{cards}</section>')
+ pages=[u]+[f'{u}page/{n}/' for n in range(2,(len(items)+19)//20+1)]
+ if u==math:
+  items=items[20:]+items[:20]
+ for n,url in enumerate(pages):
+  if n:
+   names[url]=names[u]+f' — сторінка {n+1}'
+   desc[url]=desc[u]+f' Сторінка {n+1}.'
+  cards=''.join(f'<article class="article-card"><div class="card-copy"><h2>{link(v)}</h2><p>{desc[v]}</p></div></article>' for v in items[n*20:n*20+20])
+  nav=''
+  if len(pages)>1:
+   nav='<nav class="tags" aria-label="Сторінки">'+''.join(f'<a href="{v}"'+(' aria-current="page" style="color:var(--blue);border-color:currentColor"' if v==url else '')+f'>{k}</a>' for k,v in enumerate(pages,1))+'</nav>'
+  page(url,[] if u==root else [root,u] if n else [root],f'<h1 class="section-title">{names[url]}</h1>{nav}<section class="article-list">{cards}</section>{nav}')

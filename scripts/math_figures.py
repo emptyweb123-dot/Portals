@@ -114,4 +114,102 @@ def diagram(i,caption):
    box(32+j*46,202-3*n,32,3*n,G);txt(48+j*46,224,n)
   for n,c in [(18,Y),(8,B)]:
    line(16,202-3*n,266,202-3*n,c,True);txt(306,207-3*n,f'{n} хв',c)
+ elif i==21:
+  for j in range(5):dot(60+j*60,100,23,B if j<2 else Y)
+  txt(90,165,'2 сині',B);txt(240,165,'3 жовті',Y)
+ elif i==22:
+  for j in range(8):
+   x=35+80*(j%4);y=42+88*(j//4);c=Y if j in (1,4,7) else B
+   box(x,y,50,65,c);txt(x+25,y+38,j+1,c)
+ elif i==23:
+  for x,w in [(15,36),(160,60)]:
+   for j in range(6):box(x+j%3*w,172-(1+j//3)*w,w,w)
+   txt(x+1.5*w,200,'18 × 12' if x==15 else '30 × 20')
+ elif i==24:
+  path('52,170 180,74 308,170');line(52,170,308,170,Y,True)
+  txt(180,54,'2,5 + 2,5 см');txt(180,197,'4 см',Y)
+ elif i==25:
+  for y,n,c in [(80,75,B),(165,60,G)]:
+   box(30,y,300,30,M);box(30,y,n*3,30,c);txt(180,y-12,f'{n} %',c)
+ elif i==26:
+  for x in [36,212]:
+   line(x,180,x+120,180,M);line(x,180,x,40,M);txt(x+60,216,'км/год')
+   for j in [10,20,30]:txt(x+j*4,197,j,W,13)
+  line(36,180,156,60);txt(95,27,'Шлях, км');txt(265,27,'Час, год')
+  path(' '.join(f'{212+4*j},{180-800/j}' for j in range(6,31)),G)
+  for j in (10,20):
+   dot(36+4*j,180-4*j);txt(25,185-4*j,2*j)
+   dot(212+4*j,180-800/j);txt(200,185-800/j,40//j)
+ elif i==27:
+  for j in range(10):
+   c=B if j<2 else Y if j<5 else G
+   box(20+j*32,85,32,55,c);txt(36+j*32,119,85,c)
+  for x,n in [(52,170),(132,255),(260,425)]:txt(x,174,n)
+ elif i==28:
+  dot(180,120,91,B);dot(180,120,89,'#1b2130');line(90,120,270,120);dot(180,120)
+  line(102,75,258,75,Y);txt(180,65,'хорда',Y);txt(180,148,'діаметр',B)
+ elif i==29:
+  for x,b in [(38,0),(208,46)]:
+   for j,n in enumerate([48,52]):
+    h=(n-b)*144/(52-b);box(x+j*65,182-h,45,h,B if not j else Y);txt(x+j*65+22,174-h,n)
+   line(x-8,182,x+118,182,M);txt(x+55,208,f'від {b}')
+ elif i==30:
+  box(20,60,80,120);box(60,60,40,120,G)
+  path('133,180 180,60 227,180 133,180')
+  dot(294,120,50,B);dot(294,120,48,'#1b2130')
+  for x,t in [(60,'Циліндр'),(180,'Конус'),(294,'Куля')]:
+   line(x,32,x,195,Y,True);txt(x,219,t)
+ elif i in (31,32,34,37):
+  labels={31:['−1','−3/4','−1/2','−1/4','0'],32:['−11/15','−10/15','−9/15','−8/15'],34:['4','5','6','7'],37:['−6','−4,5','−3','−1,5','0']}[i]
+  line(20,128,340,128,M)
+  for j,t in enumerate(labels):
+   x=42+j*276/(len(labels)-1);dot(x,128);txt(x,158,t)
+  a,b={31:(318,111),32:(134,226),34:(42,318),37:(318,42)}[i]
+  line(a,95,b,95,G);d=10 if a>b else -10
+  path(f'{b+d},88 {b},95 {b+d},102',G)
+  txt((a+b)/2,72,{31:'−3/4',32:'+1/15',34:'+3',37:'4 × (−1,5)'}[i])
+ elif i==33:
+  for j in range(7):
+   x=42+j*46;dot(x,90,17,Y);txt(x,95,'−','#111217')
+   if j<4:
+    dot(x,150,17,B);txt(x,155,'+','#111217');box(x-21,62,42,116,M)
+ elif i==35:
+  axes(180,120);parts.pop();path('48,30 312,210')
+  for j in range(-3,4):
+   x=180+j*44;y=120+j*30;dot(x,y)
+   if j:txt(x,140 if j<0 else 109,j);txt(161,y+5,-2*j)
+  txt(299,35,'x — час, с');txt(80,213,'y — висота, м')
+ elif i==36:
+  for j in range(12):
+   x=25+j%4*80;y=24+j//4*68
+   for k in range(4):box(x+15*k,y,14,36,G)
+   txt(x+30,y+53,100)
+ elif i in (38,40):
+  for j in range(3):
+   x=32+j*102;box(x,45,56,50);txt(x+28,75,'x')
+   if i==40:txt(x+75,75,'8',Y)
+  if i==38:
+   for j in range(5):line(55+j*47,138,55+j*47,192,Y,False,8)
+   line(232,38,299,105,G);line(180,132,266,198,G)
+  else:
+   for x in (32,134):box(x,144,56,50);txt(x+28,174,'x')
+   txt(265,174,'65',Y);txt(180,125,'=')
+ elif i==39:
+  for j in range(9):
+   x=40+j%3*140;y=42+j//3*72
+   txt(x,y,'1,5' if not j else f'1,5×10{str(j).translate(str.maketrans("12345678","¹²³⁴⁵⁶⁷⁸"))}',Y)
+   if j%3<2:txt(x+70,y,'→',B)
+ elif i==41:
+  for j in range(-4,5):
+   line(180+32*j,25,180+32*j,215,M);line(52,120+j*22,308,120+j*22,M)
+  axes(180,120);line(52,120,312,120,W);line(180,24,180,216,W)
+  for x,y,t in [(84,76,'A'),(276,76,'B'),(84,164,'C')]:
+   dot(x,y);txt(x+14,y-6,t,Y)
+  txt(84,138,'−3');txt(276,138,3);txt(166,81,2);txt(166,169,'−2')
+ elif i==42:
+  line(42,185,330,185,M);line(42,185,42,40,M);txt(71,27,'км');txt(320,225,'хв')
+  path('42,185 162,55 222,55 312,185')
+  for x,y,n in [(42,185,0),(162,55,20),(222,55,30),(312,185,45)]:
+   dot(x,y);txt(x,207,n)
+  txt(24,60,1)
  return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" font-family="Arial,sans-serif"><title>{escape(caption)}</title><rect width="360" height="240" rx="16" fill="#1b2130"/>{"".join(parts)}</svg>'
