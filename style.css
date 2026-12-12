@@ -195,3 +195,5 @@ a.day-list-link>span:last-child{color:#f5d34f;font-size:24px}
 .home-calculators-description{color:#d3d7e4;font-size:15px;line-height:1.45}
 .home-calculators-arrow{align-self:center;margin-left:auto;color:#f5d34f;font-size:30px}
 @media(max-width:520px){.home-calculators{gap:14px;min-height:124px;padding:16px}.home-calculators-icon{flex-basis:56px;width:56px;height:56px;border-radius:13px}.home-calculators-icon svg{width:38px;height:38px}.home-calculators-arrow{font-size:24px}}
+
+.day-section:is(#osvita,#mifolohiia) .greeting-links a{color:var(--blue);text-decoration:underline;text-underline-offset:.18em}
