@@ -29,10 +29,15 @@ def build_math(base,root,names,desc,texts,page,link,physics=False):
         assert i not in refs and len(set(refs))==3
         links=''.join(link(lessons[n-1]) for n in refs)
         if physics:
-            for target,term in [(11,'густині'),(9,'Тиск у воді'),(2,'прискорення')]:
+            for target,term in [(28,'інерцією'),(29,'рівнодійна'),(30,'закону Гука'),(38,'потенціальної енергії'),(10,'Сила Архімеда'),(11,'густині'),(9,'Тиск у воді'),(2,'прискорення')]:
                 if target in refs and term in p:
                     p=p.replace(term,f'<a href="{lessons[target-1]}">{term}</a>',1)
                     break
+            if i>20:
+                for target,term in [(28,'інерцією'),(38,'потенціальної енергії'),(32,'тертя'),(6,'корисної роботи'),(27,'оберту'),(3,'прискорення')]:
+                    if target in refs and term in r:
+                        r=r.replace(term,f'<a href="{lessons[target-1]}">{term}</a>',1)
+                        break
             if i==15:
                 answer=answer.replace('За законом Ома',f'<a href="{lessons[13]}">За законом Ома</a>')
         related={27:(21,'відношенні'),30:(28,'діаметра'),37:(35,'множенні')}

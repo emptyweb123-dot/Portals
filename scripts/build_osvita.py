@@ -58,6 +58,9 @@ history=list(texts)
 from math_lessons import build_math
 math,lessons=build_math(base,root,names,desc,texts,page,link)
 physics,topics=build_math(base,root,names,desc,texts,page,link,physics=True)
+# School sequence, followed by the other lessons.
+course=[*range(21,29),11,29,30,31,33,32,8,34,9,35,36,10,37,6,38,39,40,41]
+topics=[topics[j-1] for j in course]+[v for j,v in enumerate(topics,1) if j not in course]
 for u,items in [(root,[sub,math,physics]),(physics,topics),(sub,history),(math,lessons)]:
  pages=[u]+[f'{u}page/{n}/' for n in range(2,(len(items)+19)//20+1)]
  if u==math:
