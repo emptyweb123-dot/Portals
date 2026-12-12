@@ -52,6 +52,12 @@ document.addEventListener("DOMContentLoaded", () => {
             <a href="/mifolohiia/hretska/">Грецька міфологія</a>
           </div>
         </details>
+        <details class="menu-group" ${path.startsWith("/osvita/") ? "open" : ""}>
+          <summary>Освіта</summary>
+          <div class="submenu">
+            <a href="/osvita/istoriia-ukrainy/">Історія України</a>
+          </div>
+        </details>
         <details class="menu-group" ${isPublications ? "open" : ""}>
           <summary>Публікації</summary>
           <div class="submenu">

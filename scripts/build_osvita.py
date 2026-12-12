@@ -1,0 +1,59 @@
+"""Build the education catalog and its linked calendar cards."""
+from pathlib import Path as P
+import json
+import re
+from html import escape
+from hashlib import sha256
+
+base=P(__file__).resolve().parents[1]
+site='https://murcho.com.ua'
+root='/osvita/'
+sub=root+'istoriia-ukrainy/'
+names={root:'Освіта',sub:'Історія України'}
+desc={root:'Пізнавальні матеріали з історії України для самостійного читання.',sub:'Історія України через археологічні знахідки, історичні документи й повсякденне життя людей.'}
+texts={}
+menu=base/'menu.js'
+version=sha256(menu.read_bytes()).hexdigest()[:12]
+def link(u):
+ return f'<a href="{u}">{names[u]}</a>'
+def page(u,parents,body):
+ title=names[u]
+ description=desc[u]
+ robots='index,follow,max-image-preview:large' if u in texts else 'noindex,follow'
+ schema={'@context':'https://schema.org','@type':'Article' if u in texts else 'CollectionPage','name':title,'description':description,'url':site+u,'inLanguage':'uk-UA'}
+ if u in texts:schema.update(headline=title,datePublished='2026-12-12',author={'@type':'Organization','name':'МурЧо'})
+ nav=''.join(link(v)+'<span>›</span>' for v in parents)
+ path=base/P(u.strip('/'))/'index.html'
+ path.parent.mkdir(exist_ok=True,parents=True)
+ path.write_text(f'''<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111217"><title>{title} — МурЧо</title><meta name="robots" content="{robots}"><meta name="description" content="{description}"><link rel="canonical" href="{site+u}"><meta property="og:title" content="{title}"><meta property="og:url" content="{site+u}"><meta property="og:description" content="{description}"><link rel="stylesheet" href="/style.css?v=14"><script src="/menu.js?v={version}" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body><div id="site-shell"></div><main class="page"><nav class="breadcrumbs" aria-label="Хлібні крихти"><a href="/">Головна</a><span>›</span>{nav}<span aria-current="page">{title}</span></nav>{body}</main><footer class="site-footer"><p>© МурЧо</p></footer></body></html>''')
+
+sitemap=base/'sitemap.xml'
+xml=sitemap.read_text()
+for slug in ['shchedryk','chumaky','ostrozka-bibliia','sofiia','pektoral']:
+ u=sub+slug+'/'
+ title,summary,meta,sources,*lines=(base/'scripts/osvita'/f'{slug}.txt').read_text().splitlines()
+ names[u]=escape(title)
+ desc[u]=escape(summary)
+ texts[u]=(meta,sources,lines)
+for u,(meta,sources,lines) in texts.items():
+ day,date,prefix,phrase=meta.split('|')
+ target,=(base/'publications').glob('*/'+prefix+'*/index.html')
+ href='/'+str(target.parent.relative_to(base))+'/'
+ body=''.join('<h2>'+escape(line[1:])+'</h2>' if line.startswith('#') else '<p>'+escape(line)+'</p>' for line in lines)
+ assert phrase in body
+ body=body.replace(phrase,f'<a href="{href}">{phrase}</a>',1)
+ related=''.join(link(v) for v in list(v for v in texts if v!=u)[:3])
+ page(u,[root,sub],f'''<article><h1>{names[u]}</h1><p class="description">{desc[u]}</p><div class="article-body">{body}<h2>Джерела</h2><p>{escape(sources)}</p><p><a href="/daily/{day}/">Календар подій на {date}</a></p></div></article><nav class="tags">{link(sub)}</nav><section class="recommendations"><h2>Рекомендовані публікації</h2><div class="greeting-links">{related}</div></section>''')
+ path=base/f'daily/{day}/index.html'
+ s=path.read_text()
+ marker='<section class="day-sources">'
+ assert marker in s
+ block=f'<section class="day-section" id="osvita"><h2>Історія України</h2><div class="greeting-links">{link(u)}</div></section>'
+ s=re.sub('<section class="day-section" id="osvita">.*?</section>','',s)
+ path.write_text(s.replace(marker,block+marker))
+ if site+u+'<' not in xml:
+  xml=xml.replace('</urlset>',f'<url><loc>{site+u}</loc><lastmod>2026-12-12</lastmod></url>\n</urlset>')
+sitemap.write_text(xml)
+for u,items in [(root,[sub]),(sub,texts)]:
+ cards=''.join(f'<article class="article-card"><div class="card-copy"><h2>{link(v)}</h2><p>{desc[v]}</p></div></article>' for v in items)
+ page(u,[] if u==root else [root],f'<h1 class="section-title">{names[u]}</h1><section class="article-list">{cards}</section>')
