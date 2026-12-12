@@ -1,11 +1,16 @@
 from math_figures import diagram
 from html import escape
 
-def build_math(base,root,names,desc,texts,page,link):
+def build_math(base,root,names,desc,texts,page,link,physics=False):
     section=root+'matematyka/'
     names[section]='Математика'
     desc[section]='Шкільна математика з наочними схемами, графіками та задачами для самоперевірки.'
-    rows=(base/'scripts/maths.txt').read_text().splitlines()
+    if physics:
+        from physics_graph import graph
+        section=root+'fizyka/'
+        names[section]='Фізика'
+        desc[section]='Шкільна фізика в побуті, спорті й природі. Графіки, приклади обчислень і задачі з розв’язаннями.'
+    rows=(base/'scripts'/('physics.txt' if physics else 'maths.txt')).read_text().splitlines()
     assert len(rows)%10==0
     lessons=[]
     for start in range(0,len(rows),10):
@@ -23,12 +28,19 @@ def build_math(base,root,names,desc,texts,page,link):
         question,answer=exercise.split('|')
         assert i not in refs and len(set(refs))==3
         links=''.join(link(lessons[n-1]) for n in refs)
-        if i==8:
+        if physics:
+            for target,term in [(11,'густині'),(9,'Тиск у воді'),(2,'прискорення')]:
+                if target in refs and term in p:
+                    p=p.replace(term,f'<a href="{lessons[target-1]}">{term}</a>',1)
+                    break
+            if i==15:
+                answer=answer.replace('За законом Ома',f'<a href="{lessons[13]}">За законом Ома</a>')
+        if not physics and i==8:
             q=q.replace('теоремою Піфагора',f'<a href="{lessons[0]}">теоремою Піфагора</a>')
-        if i==15:
+        if not physics and i==15:
             r=r.replace('дискримінант',f'<a href="{lessons[13]}">дискримінант</a>')
-        if i in (6,13):
-            slug='pitsa' if i==6 else 'vidsotky'
+        if not physics and i in (6,13):
+            slug='pitsa' if not physics and i==6 else 'vidsotky'
             r+=f' <a href="/kalkuliatory/{slug}/">Перевірити в калькуляторі</a>'
         body=f'''<article style="overflow-wrap:anywhere"><h1>{names[url]}</h1><p class="description">{desc[url]}</p>
 <div class="article-body"><p>{lead}</p><h2>{h1}</h2><p>{p}</p>
@@ -38,7 +50,7 @@ def build_math(base,root,names,desc,texts,page,link):
 <details style="background:#1b2130;border-radius:12px;padding:14px"><summary style="color:var(--blue);cursor:pointer">Показати розв’язання</summary><p>{answer}</p></details></div></article>
 <nav class="tags">{link(section)}</nav><section class="recommendations"><h2>Рекомендовані публікації</h2><div class="greeting-links">{links}</div></section>'''
         page(url,[root,section],body)
-        (base/url.strip('/')/'shema.svg').write_text(diagram(i,lines[4]))
+        (base/url.strip('/')/'shema.svg').write_text(graph(i,lines[4]) if physics else diagram(i,lines[4]))
         loc='https://murcho.com.ua'+url
         if '<loc>'+loc+'</loc>' not in xml:
             xml=xml.replace('</urlset>',f'<url><loc>{loc}</loc><lastmod>2026-12-12</lastmod></url>\n</urlset>')

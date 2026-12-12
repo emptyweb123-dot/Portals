@@ -57,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="submenu">
             <a href="/osvita/istoriia-ukrainy/">Історія України</a>
             <a href="/osvita/matematyka/">Математика</a>
+            <a href="/osvita/fizyka/">Фізика</a>
           </div>
         </details>
         <details class="menu-group" ${isPublications ? "open" : ""}>
