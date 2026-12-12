@@ -40,6 +40,14 @@ document.addEventListener("DOMContentLoaded", () => {
             <a href="/rozvahy/henerator-nikiv/">Генератор нікнеймів</a>
           </div>
         </details>
+        <details class="menu-group" ${path.startsWith("/mifolohiia/") ? "open" : ""}>
+          <summary>Міфологія</summary>
+          <div class="submenu">
+            <a href="/mifolohiia/">Усі міфи й легенди</a>
+            <a href="/mifolohiia/ukrainska/">Українська міфологія</a>
+            <a href="/mifolohiia/hretska/">Грецька міфологія</a>
+          </div>
+        </details>
         <details class="menu-group" ${isPublications ? "open" : ""}>
           <summary>Публікації</summary>
           <div class="submenu">
