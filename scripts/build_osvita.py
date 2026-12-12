@@ -55,6 +55,8 @@ for u,(meta,sources,lines) in texts.items():
   xml=xml.replace('</urlset>',f'<url><loc>{site+u}</loc><lastmod>2026-12-12</lastmod></url>\n</urlset>')
 sitemap.write_text(xml)
 history=list(texts)
+from early_history import build_history
+history=build_history(base,sub,names,desc,texts,page,link)+history
 from math_lessons import build_math
 math,lessons=build_math(base,root,names,desc,texts,page,link)
 physics,topics=build_math(base,root,names,desc,texts,page,link,physics=True)
