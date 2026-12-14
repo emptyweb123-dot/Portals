@@ -16,10 +16,11 @@ def illustration(data):
         y+=12
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 {y-12}" font-family="sans-serif" font-size="16"><rect width="360" height="100%" rx="14" fill="#1b2130"/><path d="M18 19V{y-71}" stroke="#516585" stroke-width="2"/>{"".join(svg)}</svg>'
 
-def build_history(base,sub,names,desc,texts,page,link):
+def build_history(base,sub,names,desc,texts,page,link,modern_urls=None):
+    modern=modern_urls is not None
     items={}
     urls=[sub+'ostrozka-bibliia/']
-    for entry in (base/'scripts/osvita/early.txt').read_text().split('@')[1:]:
+    for entry in (base/'scripts/osvita'/('modern.txt' if modern else 'early.txt')).read_text().split('@')[1:]:
         header,*lines=entry.strip().splitlines()
         slug,title,summary,refs,*date=header.split('|')
         url=sub+slug+'/'
@@ -27,6 +28,7 @@ def build_history(base,sub,names,desc,texts,page,link):
         names[url]=title
         desc[url]=summary
         items[url]=(lines,list(map(int,refs.split())),date)
+    if modern: modern_urls.update(items)
     texts.update(items)
     sitemap=base/'sitemap.xml'
     xml=sitemap.read_text()
@@ -47,11 +49,36 @@ def build_history(base,sub,names,desc,texts,page,link):
             else:
                 rich=re.sub(r'\[([^]]+)\]\((\d+)\)',lambda m:f'<a href="{urls[int(m[2])]}">{m[1]}</a>',escape(line))
                 body+=f'<p>{rich}</p>'
-        if date:
+        if modern:
+            months="січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня".split()
+            calendar=[]
+            for day in date[0].split():
+                path=base/f'daily/{day}/index.html'
+                s=path.read_text()
+                n,m=day.split('-')
+                month="sichnia liutoho bereznia kvitnia travnia chervnia lypnia serpnia veresnia zhovtnia lystopada hrudnia".split().index(m)
+                calendar.append(f'<a href="/daily/{day}/">{n} {months[month]}</a>')
+                marker='<section class="day-sources"'
+                if f'href="{url}"' not in s:
+                    if 'id="osvita"' in s:
+                        end=s.index('</div>',s.index('id="osvita"'))
+                        s=s[:end]+link(url)+s[end:]
+                    else:
+                        assert marker in s
+                        block=f'<section class="day-section" id="osvita"><h2>Історія України</h2><div class="greeting-links">{link(url)}</div></section>'
+                        s=s.replace(marker,block+marker)
+                    path.write_text(s.replace('style.css?v=11"', 'style.css?v=11-links"'))
+            body+='<h2>Дати в календарі</h2><p>'+' · '.join(calendar)+'</p>'
+            extra={6:('29-sichnia-1918-shcho','Бій під Крутами'),11:('22-sichnia-1919-shcho','Акт Злуки'),20:('28-lystopada-2006-shcho','Закон про Голодомор')}
+            if i in extra:
+                prefix,title=extra[i]
+                target,=(base/'publications/history').glob(prefix+'*/index.html')
+                body+=f'<p><a href="/{target.parent.relative_to(base)}/">{title}</a></p>'
+        elif date:
             day,when=date
             path=base/f'daily/{day}/index.html'
             s=path.read_text()
-            marker='<section class="day-sources">'
+            marker='<section class="day-sources"'
             if url not in s:
                 assert marker in s and 'id="osvita"' not in s
                 block=f'<section class="day-section" id="osvita"><h2>Історія України</h2><div class="greeting-links">{link(url)}</div></section>'
@@ -61,11 +88,19 @@ def build_history(base,sub,names,desc,texts,page,link):
         if i in (1,6,8):book='Ярослав Ісаєвич, «Українське книговидання. Витоки, розвиток, проблеми».'
         if i in (5,9,10):book='«Історія української культури», том 2. Українська культура XIII — першої половини XVII століть.'
         if i>=11:book='«Історія українського козацтва. Нариси у двох томах», том 1.'
+        if modern:
+            book='Орест Субтельний, «Україна. Історія».'
+            if 3<=i<=13:book='«Нариси історії Української революції 1917–1921 років» у двох книгах. Інститут історії України НАН України.'
+            if i==20:book='Енн Епплбом, «Червоний голод. Війна Сталіна проти України». <a href="https://zakon.rada.gov.ua/laws/show/376-16#Text">Закон України про Голодомор</a>.'
+            if i>=22:book='«Україна в Другій світовій війні. Погляд з XXI ст. Історичні нариси» у двох книгах.'
+            if i==25:book+=' <a href="https://zakon.rada.gov.ua/laws/show/792-19#Text">Постанова Верховної Ради про визнання геноциду кримськотатарського народу</a>.'
         rec=''.join(link(urls[n]) for n in refs)
-        page(url,['/osvita/',sub],f'''<article><h1>{names[url]}</h1><p class="description">{desc[url]}</p><div class="article-body">{body}<h2>Що почитати далі</h2><p>{book}</p></div></article><nav class="tags">{link(sub)}</nav><section class="recommendations"><h2>Рекомендовані публікації</h2><div class="greeting-links">{rec}</div></section>''')
+        opening='<article style="overflow-wrap:anywhere">' if modern else '<article>'
+        page(url,['/osvita/',sub],f'''{opening}<h1>{names[url]}</h1><p class="description">{desc[url]}</p><div class="article-body">{body}<h2>Що почитати далі</h2><p>{book}</p></div></article><nav class="tags">{link(sub)}</nav><section class="recommendations"><h2>Рекомендовані публікації</h2><div class="greeting-links">{rec}</div></section>''')
         (base/url.strip('/')/'skhema.svg').write_text(svg)
+        stamp='2026-12-14' if modern else '2026-12-12'
         loc='https://murcho.com.ua'+url
         if '<loc>'+loc+'</loc>' not in xml:
-            xml=xml.replace('</urlset>',f'<url><loc>{loc}</loc><lastmod>2026-12-12</lastmod></url>\n</urlset>')
+            xml=xml.replace('</urlset>',f'<url><loc>{loc}</loc><lastmod>{stamp}</lastmod></url>\n</urlset>')
     sitemap.write_text(xml)
     return list(items)

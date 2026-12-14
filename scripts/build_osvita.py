@@ -12,6 +12,7 @@ sub=root+'istoriia-ukrainy/'
 names={root:'Освіта',sub:'Історія України'}
 desc={root:'Історія України, математика, фізика й економіка з прикладами й ілюстраціями.',sub:'Історія України через археологічні знахідки, історичні документи й повсякденне життя людей.'}
 texts={}
+modern_urls=set()
 menu=base/'menu.js'
 version=sha256(menu.read_bytes()).hexdigest()[:12]
 def link(u):
@@ -21,7 +22,7 @@ def page(u,parents,body):
  description=desc[u]
  robots='index,follow,max-image-preview:large' if u in texts else 'noindex,follow'
  schema={'@context':'https://schema.org','@type':'Article' if u in texts else 'CollectionPage','name':title,'description':description,'url':site+u,'inLanguage':'uk-UA'}
- if u in texts:schema.update(headline=title,datePublished='2026-12-12',author={'@type':'Organization','name':'МурЧо'})
+ if u in texts:schema.update(headline=title,datePublished='2026-12-14' if u in modern_urls else '2026-12-12',author={'@type':'Organization','name':'МурЧо'})
  nav=''.join(link(v)+'<span>›</span>' for v in parents)
  path=base/P(u.strip('/'))/'index.html'
  path.parent.mkdir(exist_ok=True,parents=True)
@@ -57,6 +58,7 @@ sitemap.write_text(xml)
 history=list(texts)
 from early_history import build_history
 history=build_history(base,sub,names,desc,texts,page,link)+history
+history=build_history(base,sub,names,desc,texts,page,link,modern_urls)+history
 from math_lessons import build_math
 math,lessons=build_math(base,root,names,desc,texts,page,link)
 physics,topics=build_math(base,root,names,desc,texts,page,link,physics=True)
