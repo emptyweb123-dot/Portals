@@ -20,7 +20,10 @@ def build_history(base,sub,names,desc,texts,page,link,modern_urls=None):
     modern=modern_urls is not None
     items={}
     urls=[sub+'ostrozka-bibliia/']
-    for entry in (base/'scripts/osvita'/('modern.txt' if modern else 'early.txt')).read_text().split('@')[1:]:
+    files=['modern.txt','postwar.txt'] if modern else ['early.txt']
+    chapters=[(base/'scripts/osvita'/name).read_text() for name in files]
+    entries=''.join(chapters)
+    for entry in entries.split('@')[1:]:
         header,*lines=entry.strip().splitlines()
         slug,title,summary,refs,*date=header.split('|')
         url=sub+slug+'/'
@@ -69,7 +72,7 @@ def build_history(base,sub,names,desc,texts,page,link,modern_urls=None):
                         s=s.replace(marker,block+marker)
                     path.write_text(s.replace('style.css?v=11"', 'style.css?v=11-links"'))
             body+='<h2>Дати в календарі</h2><p>'+' · '.join(calendar)+'</p>'
-            extra={6:('29-sichnia-1918-shcho','Бій під Крутами'),11:('22-sichnia-1919-shcho','Акт Злуки'),20:('28-lystopada-2006-shcho','Закон про Голодомор')}
+            extra={40:('1-hrudnia-1991-ukrayintsi','Результати референдуму 1 грудня 1991 року'),6:('29-sichnia-1918-shcho','Бій під Крутами'),11:('22-sichnia-1919-shcho','Акт Злуки'),20:('28-lystopada-2006-shcho','Закон про Голодомор')}
             if i in extra:
                 prefix,title=extra[i]
                 target,=(base/'publications/history').glob(prefix+'*/index.html')
@@ -92,8 +95,23 @@ def build_history(base,sub,names,desc,texts,page,link,modern_urls=None):
             book='Орест Субтельний, «Україна. Історія».'
             if 3<=i<=13:book='«Нариси історії Української революції 1917–1921 років» у двох книгах. Інститут історії України НАН України.'
             if i==20:book='Енн Епплбом, «Червоний голод. Війна Сталіна проти України». <a href="https://zakon.rada.gov.ua/laws/show/376-16#Text">Закон України про Голодомор</a>.'
-            if i>=22:book='«Україна в Другій світовій війні. Погляд з XXI ст. Історичні нариси» у двох книгах.'
+            if 22<=i<=27:book='«Україна в Другій світовій війні. Погляд з XXI ст. Історичні нариси» у двох книгах.'
             if i==25:book+=' <a href="https://zakon.rada.gov.ua/laws/show/792-19#Text">Постанова Верховної Ради про визнання геноциду кримськотатарського народу</a>.'
+            if i>=28:
+                book='Сергій Плохій, «Брама Європи. Історія України від скіфських воєн до незалежності».'
+                documents={
+                    28:('https://www.un.org/en/about-us/un-charter/full-text','Статут ООН'),
+                    36:('https://www.osce.org/helsinki-final-act','Гельсінський заключний акт'),
+                    39:('https://zakon.rada.gov.ua/laws/show/55-12#Text','Декларація про державний суверенітет України'),
+                    40:('https://zakon.rada.gov.ua/laws/show/1427-12#Text','Акт проголошення незалежності України'),
+                    41:('https://zakon.rada.gov.ua/laws/show/254к/96-вр#Text','Конституція України'),
+                    42:('https://zakon.rada.gov.ua/laws/show/762/96#Text','Указ про грошову реформу'),
+                    43:('https://2001.ukrcensus.gov.ua/','Перепис населення 2001 року'),
+                    46:('https://docs.un.org/en/A/RES/68/262','Резолюція Генеральної Асамблеї ООН 68/262'),
+                    48:('https://zakon.rada.gov.ua/laws/show/984_011#Text','Угода про асоціацію з ЄС')}
+                if i in documents:
+                    source,title=documents[i]
+                    book+=f' <a href="{source}">{title}</a>.'
         rec=''.join(link(urls[n]) for n in refs)
         opening='<article style="overflow-wrap:anywhere">' if modern else '<article>'
         page(url,['/osvita/',sub],f'''{opening}<h1>{names[url]}</h1><p class="description">{desc[url]}</p><div class="article-body">{body}<h2>Що почитати далі</h2><p>{book}</p></div></article><nav class="tags">{link(sub)}</nav><section class="recommendations"><h2>Рекомендовані публікації</h2><div class="greeting-links">{rec}</div></section>''')
@@ -103,4 +121,5 @@ def build_history(base,sub,names,desc,texts,page,link,modern_urls=None):
         if '<loc>'+loc+'</loc>' not in xml:
             xml=xml.replace('</urlset>',f'<url><loc>{loc}</loc><lastmod>{stamp}</lastmod></url>\n</urlset>')
     sitemap.write_text(xml)
-    return list(items)
+    boundary=chapters[0].count('@')+1
+    return urls[boundary:]+urls[1:boundary]
