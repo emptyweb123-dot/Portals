@@ -1,7 +1,7 @@
 from math_figures import diagram
 from html import escape
 
-def build_math(base,root,names,desc,texts,page,link,physics=False,economics=False):
+def build_math(base,root,names,desc,texts,page,link,physics=False,economics=False,dated=None):
     section=root+'matematyka/'
     names[section]='Математика'
     desc[section]='Шкільна математика з наочними схемами, графіками та задачами для самоперевірки.'
@@ -17,6 +17,10 @@ def build_math(base,root,names,desc,texts,page,link,physics=False,economics=Fals
         desc[section]='Як працюють гроші, виробництво й споживчий вибір. Шкільна економіка з прикладами, схемами й задачами.'
     maths=not (physics or economics)
     rows=(base/'scripts'/('economics.txt' if economics else 'physics.txt' if physics else 'maths.txt')).read_text().splitlines()
+    if physics:
+        from advanced_figures import figure
+        first=len(rows)//10+1
+        rows.extend((base/'scripts/advanced.txt').read_text().splitlines())
     assert len(rows)%10==0
     lessons=[]
     for start in range(0,len(rows),10):
@@ -43,12 +47,12 @@ def build_math(base,root,names,desc,texts,page,link,physics=False,economics=Fals
                     else: r=r.replace(word,anchor,1)
                     break
         if physics:
-            for target,term in [(28,'інерцією'),(29,'рівнодійна'),(30,'закону Гука'),(38,'потенціальної енергії'),(10,'Сила Архімеда'),(11,'густині'),(9,'Тиск у воді'),(2,'прискорення')]:
+            for target,term in [(28,'інерцією'),(47,'магнітного поля'),(49,'магнітного потоку'),(57,'енергія фотона'),(29,'рівнодійна'),(30,'закону Гука'),(38,'потенціальної енергії'),(10,'Сила Архімеда'),(11,'густині'),(9,'Тиск у воді'),(2,'прискорення')]:
                 if target in refs and term in p:
                     p=p.replace(term,f'<a href="{lessons[target-1]}">{term}</a>',1)
                     break
             if i>20:
-                for target,term in [(28,'інерцією'),(38,'потенціальної енергії'),(32,'тертя'),(6,'корисної роботи'),(27,'оберту'),(3,'прискорення')]:
+                for target,term in [(20,'заломлюється'),(14,'сила струму'),(28,'інерцією'),(38,'потенціальної енергії'),(32,'тертя'),(6,'корисної роботи'),(27,'оберту'),(3,'прискорення')]:
                     if target in refs and term in r:
                         r=r.replace(term,f'<a href="{lessons[target-1]}">{term}</a>',1)
                         break
@@ -76,10 +80,14 @@ def build_math(base,root,names,desc,texts,page,link,physics=False,economics=Fals
 <h2>{h2}</h2><p>{q}</p><p>{r}</p><h2>Перевір себе</h2><p>{question}</p>
 <details style="background:#1b2130;border-radius:12px;padding:14px"><summary style="color:var(--blue);cursor:pointer">Показати розв’язання</summary><p>{answer}</p></details></div></article>
 <nav class="tags">{link(section)}</nav><section class="recommendations"><h2>Рекомендовані публікації</h2><div class="greeting-links">{links}</div></section>'''
+        advanced=physics and i>=first
+        if advanced:
+            dated.add(url)
         page(url,[root,section],body)
-        (base/url.strip('/')/'shema.svg').write_text(chart(i,lines[4]) if economics else graph(i,lines[4]) if physics else diagram(i,lines[4]))
+        (base/url.strip('/')/'shema.svg').write_text(figure(i,lines[4]) if advanced else chart(i,lines[4]) if economics else graph(i,lines[4]) if physics else diagram(i,lines[4]))
         loc='https://murcho.com.ua'+url
         if '<loc>'+loc+'</loc>' not in xml:
-            xml=xml.replace('</urlset>',f'<url><loc>{loc}</loc><lastmod>2026-12-12</lastmod></url>\n</urlset>')
+            stamp='2026-12-14' if advanced else '2026-12-12'
+            xml=xml.replace('</urlset>',f'<url><loc>{loc}</loc><lastmod>{stamp}</lastmod></url>\n</urlset>')
     sitemap.write_text(xml)
     return section,lessons
