@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коди помилок пральних машин Samsung, LG, Indesit і Hotpoint — МурЧо</title>
+<meta name="description" content="Що означають 4E, 5C, OE, UE, F05 та інші коди пральних машин. Знайдіть свою марку, значення повідомлення й безпечні перші дії.">
+<link rel="canonical" href="https://murcho.com.ua/kody-pomylok/pralni-mashyny/">
+<link rel="stylesheet" href="/style.css?v=14"><script defer src="/menu.js"></script>
+<style>
+main.page{max-width:680px;font-size:16px;overflow-wrap:anywhere}
+main h1{font-size:clamp(27px,6vw,36px)}
+main p{color:var(--muted)}main a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+form{padding:16px;border:1px solid #394761;background:linear-gradient(128deg,#1b293c,#1e1c2b);border-radius:16px}
+label{display:block;font-size:14px;font-weight:600}
+select,input{display:block;margin:5px 0 12px;width:100%;min-height:46px;border:1px solid #48516a;background:var(--bg);color:var(--text);font:inherit;font-weight:400;font-size:16px;border-radius:10px;padding:9px}
+form div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+button{font:inherit;color:var(--blue);background:none;border:0;padding:10px 0;cursor:pointer}
+section{margin:28px 0}section h2{font-size:22px;margin-bottom:10px}
+section details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:9px}
+section summary{display:block;cursor:pointer;padding:13px 40px 13px 14px;position:relative;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--blue)}
+details[open] summary::after{content:'−'}
+summary span{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+code{color:#a6caff;background:#23334d;padding:2px 8px;border-radius:6px;font:bold 16px/1.4 monospace}
+details p{padding:0 14px 14px;margin:0}
+aside{font-size:14px;margin:18px 0;color:#d7d9e2;border-left:3px solid var(--yellow);padding-left:12px}
+section a{font-size:14px}
+</style></head><body><div id="site-shell"></div><main class="page">
+<nav class="breadcrumbs"><a href="/">Головна</a> › Коди помилок</nav>
+<h1>Коди помилок пральних машин</h1>
+<p>Виберіть марку та натисніть на код, щоб побачити, що можна перевірити без розбирання машини.</p>
+<form hidden role="search"><label>Марка<select><option value="">Усі марки</option>OPTIONS</select></label>
+<label>Код або ознака<input type="search" autocomplete="off" placeholder="Наприклад, OE, F05 або злив"></label>
+<div><output aria-live="polite"></output><button type="reset">Скинути</button></div></form>
+<p id="empty" hidden>Збігів немає. Перевірте марку й написання коду. На дисплеї літери O та I можна сплутати з цифрами 0 та 1. Звірте код з інструкцією до вашої моделі.</p>
+<aside>Значення залежать від моделі. Наприклад, OE у LG вказує на злив, а в Samsung може означати переповнення. Якщо є дим, запах горілого або витік, припиніть користування. Не торкайтеся мокрої техніки й розеток.</aside>
+GROUPS
+<p>У списку наведено поширені повідомлення. Якщо код повторюється або його немає в довіднику, запишіть точну модель і код для звернення до сервісного центру.</p>
+</main><footer class="site-footer">© МурЧо</footer>
+<script>
+const form=document.querySelector('form'), brand=form.querySelector('select'), query=form.querySelector('input');
+const groups=[...document.querySelectorAll('[data-brand]')];
+const normalize=s=>s.toLowerCase().trim().replace(/\s+/g,' ');
+const clean=s=>normalize(s).replace(/[аеісоруxхуб]/g,c=>({'а':'a','е':'e','і':'i','с':'c','о':'o','р':'p','у':'y','х':'x','б':'6'})[c]||c).replace(/[. :\-]/g,'');
+const entries=groups.flatMap(group=>[...group.querySelectorAll('details')].map(item=>({
+ group,item,codes:item.dataset.codes.split(' ').map(clean),text:normalize(item.textContent),name:group.dataset.brand
+})));
+function filter(){
+ const q=normalize(query.value), key=clean(q);
+ const eligible=entries.filter(e=>!brand.value||brand.value===e.name);
+ const exact=eligible.some(e=>e.codes.includes(key));
+ let count=0;
+ for(const e of entries){
+   const hit=eligible.includes(e)&&(exact?e.codes.includes(key):!q||e.text.includes(q)||e.name.toLowerCase().includes(q)||(key&&e.codes.some(c=>c.startsWith(key))));
+   e.item.hidden=!hit;
+   e.item.open=Boolean(hit&&exact);
+   if(hit)count++;
+ }
+ for(const group of groups)group.hidden=!group.querySelector('details:not([hidden])');
+ document.querySelector('#empty').hidden=count>0;
+ form.querySelector('output').value='Знайдено записів — '+count;
+}
+form.addEventListener('input',filter);
+form.addEventListener('submit',e=>{e.preventDefault();filter()});
+form.addEventListener('reset',()=>setTimeout(filter,0));
+form.hidden=false;filter();
+</script></body></html>

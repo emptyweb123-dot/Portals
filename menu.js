@@ -34,6 +34,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M7 6h10v4H7zM8 14h1M12 14h1M16 14h1M8 18h1M12 18h1M16 18h1"/></svg>
           <span>Калькулятори</span>
         </a>
+        <a class="menu-link ${path.startsWith("/kody-pomylok/") ? "active" : ""}" href="/kody-pomylok/pralni-mashyny/">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16M7 4.5h1M11 4.5h1"/><circle cx="12" cy="14" r="4.5"/></svg>
+          <span>Коди помилок</span>
+        </a>
         <details class="menu-group" ${isEntertainment ? "open" : ""}>
           <summary>Розваги</summary>
           <div class="submenu">
